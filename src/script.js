@@ -1,15 +1,18 @@
 // REMINDER!! appened script:deploy in package.json with branch name
 
-const checkMode = function() {
-    if (process.env.NODE_ENV === "development") {
-        console.log("I am in development");
-    }
-    else if (process.env.NODE_ENV === "production") {
-        console.log("I am in production");
-    }
-    else {
-        console.log(process.env.NODE_ENV);
-    }
-}
+import "./styles.css";
+import { Project, Task } from "./classes.js";
+import { initializeExamples } from "./examples.js";
+import { pageAllProjects } from "./pages/pageAllProjects.js";
+import { pageProjectTasks } from "./pages/pageProjectTasks.js";
+import { buildNavMenu, populateRecentProjects } from "./pages/sidebar.js";
+import { buildFromLocalStorage, isNewUser, populateStorage } from "./storageFunctions.js";
 
-checkMode();
+if (isNewUser()) {initializeExamples();}
+
+buildFromLocalStorage();
+
+buildNavMenu();
+populateRecentProjects();
+
+pageAllProjects(document.querySelector(".main"));
